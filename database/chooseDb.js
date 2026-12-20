@@ -12,7 +12,7 @@ try {
   switch (DB_TYPE) {
     case 'MONGO': db = require(MONGO_MODULE); break;
     case 'MYSQL': db = require(MYSQL_MODULE); break;
-    // case 'POSTGRES': db = require(MYSQL_MODULE); break;  // Easy to add another one
+    // case 'POSTGRES': db = require(POSTGRES_MODULE); break;  // Easy to add another one
     default: throw new Error(`No valid database technology selected. DB_TYPE = ${DB_TYPE}`);
   }
 }

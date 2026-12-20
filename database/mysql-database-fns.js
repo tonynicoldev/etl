@@ -2,8 +2,8 @@ const mysql = require('mysql2/promise');
 const extractData = require('./extractData'); // Include the data parsing module
 const HOST = process.env.MYSQL_HOST;          
 const USER = process.env.MYSQL_USER;          
-const MYSQL_PWD = process.env.MYSQL_PWD;   
-const PORT = process.env.MYSQL_PORT || 3306;
+const MYSQL_PASSWORD = process.env.MYSQL_PASSWORD;   
+const PORT = process.env.MYSQL_PORT;
 const MYSQL_DATABASE = process.env.MYSQL_DATABASE;
 let pool;  // File scope obj holding the connection pool
 
@@ -18,7 +18,7 @@ async function createDatabase(connectionObj) {
     // Check the sensitive stuff. Provide using .env or config tools or manually
     if (!process.env.MYSQL_HOST) throw new Error("*** MYSQL_HOST required ***");
     if (!process.env.MYSQL_USER) throw new Error("*** MYSQL_USER required ***");
-    if (!process.env.MYSQL_PWD) throw new Error("*** MYSQL_PWD required ***");
+    if (!process.env.MYSQL_PASSWORD) throw new Error("*** MYSQL_PASSWORD required ***");
     if (!process.env.MYSQL_DATABASE) throw new Error("*** MYSQL_DATABASE required ***");
 
     const connection = await mysql.createConnection(connectionObj); // Connect to server - no database specified
@@ -41,7 +41,7 @@ async function createConPool() {
     // Don't add database name here as createDatabase will add it when it's created one
     host: HOST,
     user: USER,
-    password: MYSQL_PWD,
+    password: MYSQL_PASSWORD,
     port: PORT,
 
     // Add database specific config performance settings if you want to
@@ -50,6 +50,8 @@ async function createConPool() {
     queueLimit: 0             // Max queue length. Reject connections if more then this number. 0 means infinite queue
   }
 
+  console.log(`Connection details: ${JSON.stringify(connectionObj,null,2)}`)
+  
   try {
     await createDatabase(connectionObj);    // Make sure there is a database to create a pool of connections for
     pool = mysql.createPool(connectionObj);

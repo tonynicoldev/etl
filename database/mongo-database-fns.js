@@ -1,6 +1,6 @@
 const { MongoClient } = require('mongodb');
 const extractData = require('./extractData');
-const MONGO_DB_NAME = process.env.MONGO_DB_NAME;
+const MONGO_DATABASE = process.env.MONGO_DATABASE;
 const MONGO_HOST = process.env.MONGO_HOST;
 const MONGO_PORT = process.env.MONGO_PORT || 27017;
 const MONGO_SVR_SELECT_TIMEOUT = process.env.MONGO_SVR_SELECT_TIMEOUT; // cut from 30s default for dev
@@ -11,10 +11,10 @@ let conStr;
 
 try {
   // Check the sensitive stuff. Provide using .env or config tools or manually
-  if (!process.env.MONGO_HOST) throw new Error("*** MONGO_HOST required ***");
-  if (!process.env.MONGO_DB_NAME) throw new Error("*** MONGO_DB_NAME required ***");
+  if (!process.env.MONGO_HOST) throw new Error("*** MONGO_HOST name required ***");
+  if (!process.env.MONGO_DATABASE) throw new Error("*** MONGO_DATABASE name required ***");
 
-  conStr = `mongodb://${MONGO_HOST}:${MONGO_PORT}/${MONGO_DB_NAME}`;
+  conStr = `mongodb://${MONGO_HOST}:${MONGO_PORT}/${MONGO_DATABASE}`;
 } catch (err) {
   console.log(`Can't create the connection string. ${err.message}. App will be terminated.`);
   process.exit(1); // Kill the app as no point in carrying on
@@ -33,7 +33,7 @@ async function connectToMongoDB() {
     }); // Creates a connection pool and other stuff
 
     await client.connect(); // Create the TCP connection
-    db = client.db(MONGO_DB_NAME); // Return the database object to be able to interact with it
+    db = client.db(MONGO_DATABASE); // Return the database object to be able to interact with it
 
     return db.databaseName; // To check it is up, ask it it's name and return the result
   } catch (err) {

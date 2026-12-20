@@ -16,11 +16,11 @@ http://localhost:3000/data/quiz
 ## LOCAL HOST CONTAINER LINKS #####
 ###################################
 ### /etl/:tableName/:textFile etl the text file into tableName
-http://localhost:4000/etl/test/quiz.txt
+http://localhost:4000/etl/quiz/quiz.txt
 
 
 ### Read all the data from /data/tableName
-http://localhost:4000/data/test
+http://localhost:4000/data/quiz
 
 
 
